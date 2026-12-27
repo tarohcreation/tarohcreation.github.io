@@ -1,0 +1,754 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>Taroh Creation — Jogos de Fountainia</title>
+<meta name="description" content="Taroh Creation: uma equipe de entusiastas criando jogos de fantasia sob as duas luas de Fountainia.">
+<meta name="author" content="Taroh Creation">
+<meta name="theme-color" content="#0a0d26">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://tarohcreation.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tarohcreation.github.io/">
+<meta property="og:site_name" content="Taroh Creation">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:title" content="Taroh Creation — Jogos de Fountainia">
+<meta property="og:description" content="Uma equipe de entusiastas criando jogos de fantasia sob as duas luas de Fountainia: RPGs, corrida, match-3, personagens e trilha sonora.">
+<meta property="og:image" content="https://tarohcreation.github.io/assets/og-taroh-creation.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Logo da Taroh Creation cercada pelos personagens chibi de Fountainia sob as duas luas">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Taroh Creation — Jogos de Fountainia">
+<meta name="twitter:description" content="Uma equipe de entusiastas criando jogos de fantasia sob as duas luas de Fountainia.">
+<meta name="twitter:image" content="https://tarohcreation.github.io/assets/og-taroh-creation.jpg">
+<meta name="twitter:image:alt" content="Logo da Taroh Creation cercada pelos personagens chibi de Fountainia sob as duas luas">
+<link rel="icon" href="assets/logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Spectral:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:dark;
+  --night:#0a0d26; --panel:#171c47; --panel2:#1d2357;
+  --gold:#e8c476; --gold2:#c9a24b; --ink:#f2ecdc; --muted:#b9b4d6;
+  --purple:#a58ae0; --line:rgba(232,196,118,.28);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--night);color:var(--ink);font-family:"Spectral",Georgia,serif;font-size:18px;line-height:1.6;overflow-x:hidden;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+img{max-width:100%;display:block}
+a{color:var(--gold)}
+h1,h2,h3{font-family:"Cinzel",serif;line-height:1.15}
+.wrap{max-width:1140px;margin:0 auto;padding:0 20px}
+section{padding:72px 0}
+.sec-head{text-align:center;margin-bottom:42px}
+.sec-head .moon-rule{display:flex;align-items:center;gap:14px;justify-content:center;margin-bottom:14px;color:var(--gold)}
+.sec-head .moon-rule::before,.sec-head .moon-rule::after{content:"";height:1px;width:min(120px,22vw);background:linear-gradient(90deg,transparent,var(--gold2))}
+.sec-head .moon-rule::after{background:linear-gradient(90deg,var(--gold2),transparent)}
+.sec-head h2{font-size:clamp(28px,5vw,42px);letter-spacing:.04em;color:var(--gold)}
+.sec-head p{color:var(--muted);max-width:640px;margin:12px auto 0}
+
+nav{position:sticky;top:0;z-index:50;background:rgba(10,13,38,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:14px;min-height:60px}
+nav .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-family:"Cinzel",serif;font-weight:700;letter-spacing:.06em;white-space:nowrap;min-height:48px}
+nav .brand img{width:40px;height:40px;flex:none;border-radius:50%;border:1px solid var(--gold2)}
+nav .links{display:flex;gap:2px;margin-left:auto;flex-wrap:wrap;justify-content:flex-end}
+nav .links a{color:var(--muted);text-decoration:none;padding:12px 9px;font-size:16px;border-radius:8px}
+nav .links a:hover{color:var(--gold)}
+.lang-btn{margin-left:6px;background:transparent;border:1px solid var(--gold2);color:var(--gold);border-radius:999px;padding:8px 16px;font-family:"Cinzel",serif;font-weight:700;cursor:pointer;min-height:42px;min-width:56px;font-size:15px}
+.lang-btn:hover{background:rgba(232,196,118,.12)}
+
+.hero{position:relative;padding:60px 0 0;text-align:center;overflow:hidden;
+  background:radial-gradient(900px 480px at 82% -10%,rgba(123,92,201,.45),transparent 60%),
+             radial-gradient(700px 420px at 12% 0%,rgba(46,64,160,.5),transparent 60%),
+             linear-gradient(180deg,#0d1133,var(--night))}
+.stars{position:absolute;inset:0;pointer-events:none}
+.stars i{position:absolute;background:#fff;border-radius:50%;opacity:.7;animation:tw 3.4s ease-in-out infinite alternate}
+@keyframes tw{from{opacity:.25}to{opacity:.95}}
+@media (prefers-reduced-motion:reduce){.stars i{animation:none}html{scroll-behavior:auto}}
+.moons{position:absolute;top:30px;right:6vw;width:150px;height:110px;pointer-events:none}
+.moon-big{position:absolute;right:0;top:0;width:74px;height:74px;border-radius:50%;
+  background:radial-gradient(circle at 36% 34%,#fffbe9,#e8d9a8 58%,#bfa76a);box-shadow:0 0 44px rgba(232,217,168,.55)}
+.moon-ring{position:absolute;right:-26px;top:30px;width:126px;height:30px;border:3px solid rgba(232,196,118,.75);
+  border-radius:50%;transform:rotate(-16deg)}
+.moon-small{position:absolute;left:0;top:52px;width:34px;height:34px;border-radius:50%;
+  background:radial-gradient(circle at 38% 36%,#ffffff,#cfd6f2 60%,#8d97c4);box-shadow:0 0 26px rgba(207,214,242,.6)}
+.hero .logo{width:min(210px,52vw);margin:0 auto 22px;border-radius:24px;border:1px solid var(--line);box-shadow:0 18px 50px rgba(0,0,0,.55)}
+.hero h1{font-size:clamp(38px,8vw,68px);font-weight:900;letter-spacing:.05em;color:var(--gold);text-shadow:0 4px 30px rgba(0,0,0,.6)}
+.hero .tagline{font-size:clamp(19px,3.4vw,25px);max-width:680px;margin:16px auto 8px;font-style:italic}
+.hero .sub{color:var(--muted);max-width:620px;margin:0 auto}
+.btn-row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin:30px 0 46px}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:14px 28px;border-radius:999px;text-decoration:none;
+  font-family:"Cinzel",serif;font-weight:700;font-size:16px;letter-spacing:.03em;min-height:52px}
+.btn-gold{background:linear-gradient(180deg,#f0d18a,var(--gold2));color:#241a05;box-shadow:0 8px 26px rgba(201,162,75,.35)}
+.btn-gold:hover{filter:brightness(1.07)}
+.btn-ghost{border:1px solid var(--gold2);color:var(--gold)}
+.btn-ghost:hover{background:rgba(232,196,118,.12)}
+.hero-art{position:relative;max-width:980px;margin:0 auto}
+.hero-art img{width:100%;border-radius:20px 20px 0 0;border:1px solid var(--line);border-bottom:none;aspect-ratio:16/10;object-fit:cover;object-position:center 30%}
+.hero-art figcaption{position:absolute;left:0;right:0;bottom:0;padding:44px 20px 16px;text-align:center;color:#efe6c8;font-style:italic;
+  background:linear-gradient(180deg,transparent,rgba(6,8,26,.88));font-size:16px}
+
+.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:26px}
+.game{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.game .cover{position:relative}
+.game .cover img{width:100%;aspect-ratio:63/50;object-fit:contain;background:#0d1133}
+.price{display:inline-block;background:rgba(10,13,38,.9);border:1px solid var(--gold2);color:var(--gold);
+  font-family:"Cinzel",serif;font-weight:700;font-size:14px;padding:5px 13px;border-radius:999px}
+.price.free{background:linear-gradient(180deg,#7fd08a,#3f9e57);border-color:#bff0c8;color:#06280f}
+.game .body{padding:20px 22px 24px;display:flex;flex-direction:column;gap:10px;flex:1}
+.game h3{font-size:23px}
+.game .genre{color:var(--gold);font-size:15px;letter-spacing:.05em;text-transform:uppercase;font-family:"Cinzel",serif;font-weight:700}
+.game p{color:var(--muted);flex:1}
+.game .btn{align-self:flex-start;padding:11px 24px;min-height:48px}
+
+.world{background:linear-gradient(180deg,var(--night),#0e1233 40%,var(--night))}
+.world-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center}
+.world-grid img{border-radius:18px;border:1px solid var(--line);width:100%;aspect-ratio:4/3.4;object-fit:cover}
+.world p{color:var(--muted);margin-bottom:16px}
+.world p strong{color:var(--ink)}
+.world .oath{border-left:3px solid var(--gold2);padding:6px 0 6px 18px;font-style:italic;color:#e9dfc2;font-size:20px;margin:24px 0}
+
+.trio{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:26px}
+.char{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.char img{width:100%;aspect-ratio:4/4.6;object-fit:cover;object-position:center 18%}
+.char .body{padding:20px 22px 24px}
+.char h3{font-size:26px;color:var(--gold)}
+.char .title{font-style:italic;color:var(--muted);margin-bottom:10px}
+.char p{color:var(--muted)}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px;margin-top:26px}
+.gcard{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.gcard img{width:100%;aspect-ratio:4/4.2;object-fit:cover;object-position:center 15%}
+.gcard .body{padding:16px 18px 20px}
+.gcard h3{font-size:20px;color:var(--gold)}
+.gcard p{color:var(--muted);font-size:16px}
+.gcard .art{position:relative;aspect-ratio:4/4.2;overflow:hidden;background:#10143a}
+.gcard .art::before{content:"";position:absolute;inset:0;background:url("assets/pers-yazin-arte.jpg") center/cover no-repeat;filter:blur(16px) brightness(.78) saturate(1.1);transform:scale(1.18)}
+.gcard .art img{position:relative;width:100%;height:100%;aspect-ratio:auto;object-fit:contain}
+.gcard .art.naiades::before{background-image:url("assets/naiades-arte-2026-12-26.jpg")}
+
+.demon{margin-top:26px;display:grid;grid-template-columns:220px 1fr;gap:12px;align-items:center;
+  background:radial-gradient(620px 320px at 16% 50%,rgba(88,60,160,.38),transparent 65%),
+             radial-gradient(420px 240px at 92% 0%,rgba(46,64,160,.35),transparent 60%),
+             linear-gradient(180deg,#0c0e24,#06071a);
+  border:1px solid rgba(165,138,224,.38);border-radius:18px;padding:30px 38px 30px 22px;overflow:hidden}
+.demon .feather{display:grid;place-items:center}
+.demon svg{width:min(150px,42vw);height:auto;filter:drop-shadow(0 16px 28px rgba(0,0,0,.75))}
+.demon .whisper{font-style:italic;color:var(--purple);margin-bottom:4px}
+.demon h3{font-size:30px;color:#e9e1ff;letter-spacing:.03em;margin-bottom:10px}
+.demon p{color:var(--muted);max-width:650px}
+@media (max-width:640px){
+  .demon{grid-template-columns:1fr;text-align:center;padding:28px 24px}
+  .demon p{margin:0 auto}
+}
+
+.chibi{background:radial-gradient(760px 420px at 50% 0%,rgba(201,120,180,.16),transparent 65%),
+  linear-gradient(180deg,var(--night),#141038 45%,var(--night))}
+.chibi-board{display:flex;flex-wrap:wrap;justify-content:center;gap:30px 22px;
+  background:radial-gradient(rgba(232,196,118,.13) 1.6px,transparent 1.7px) 0 0/26px 26px,
+             linear-gradient(180deg,rgba(29,35,87,.72),rgba(17,20,58,.72));
+  border:1px dashed rgba(232,196,118,.45);border-radius:24px;padding:42px 30px 34px}
+.sticker{flex:1 1 168px;max-width:216px;text-align:center;text-decoration:none;color:var(--ink);
+  transform:rotate(var(--tilt,-2deg));transition:transform .25s ease}
+.sticker:nth-child(3n+2){--tilt:2.2deg}
+.sticker:nth-child(4n+3){--tilt:-3.2deg}
+.sticker:nth-child(5n+4){--tilt:1.4deg}
+.sticker img{width:100%;height:auto;background:#fff;border-radius:16px;box-shadow:0 12px 22px rgba(0,0,0,.5)}
+.sticker span{display:inline-block;margin-top:10px;font-family:"Cinzel",serif;font-weight:700;font-size:15px;
+  letter-spacing:.04em;color:var(--gold);background:rgba(10,13,38,.78);border:1px solid var(--line);
+  border-radius:999px;padding:4px 14px}
+.sticker:hover,.sticker:focus-visible{animation:wiggle .55s ease-in-out;outline:none}
+.sticker:focus-visible span{border-color:var(--gold)}
+.sticker:active{transform:rotate(0deg) scale(.96)}
+@keyframes wiggle{0%{transform:rotate(var(--tilt)) scale(1)}30%{transform:rotate(calc(var(--tilt) - 4deg)) scale(1.07)}
+  60%{transform:rotate(calc(var(--tilt) + 4deg)) scale(1.07)}100%{transform:rotate(var(--tilt)) scale(1.04)}}
+.chibi-hint{text-align:center;color:var(--muted);font-style:italic;margin-top:24px;font-size:16px}
+.hero-sticker{position:absolute;top:-40px;left:2px;width:clamp(86px,15vw,138px);z-index:2;transform:rotate(-6deg);
+  transition:transform .25s ease}
+.hero-sticker img{background:#fff;border-radius:14px;box-shadow:0 10px 18px rgba(0,0,0,.55)}
+.hero-sticker:hover,.hero-sticker:focus-visible{transform:rotate(2deg) scale(1.06);outline:none}
+.footer-sticker{display:block;width:172px;margin:0 auto 10px;transform:rotate(-2deg);
+  transition:transform .25s ease}
+.footer-sticker img{background:#fff;border-radius:16px;box-shadow:0 10px 18px rgba(0,0,0,.5)}
+.footer-sticker:hover,.footer-sticker:focus-visible{transform:rotate(2deg) scale(1.05);outline:none}
+@media (prefers-reduced-motion:reduce){.sticker:hover,.sticker:focus-visible{animation:none}
+  .hero-sticker,.footer-sticker,.sticker{transition:none}}
+@media (max-width:640px){
+  .chibi-board{gap:24px 14px;padding:32px 16px 26px}
+  .sticker{flex-basis:40%;max-width:168px}
+  .hero-sticker{top:-30px}
+}
+
+.sound{background:linear-gradient(180deg,var(--night),#10143a 45%,var(--night))}
+.player{display:grid;grid-template-columns:340px 1fr;gap:34px;background:linear-gradient(180deg,var(--panel2),var(--panel));
+  border:1px solid var(--line);border-radius:22px;padding:30px;align-items:start}
+.now{text-align:center}
+.now .cover-frame{position:relative;width:100%;aspect-ratio:1;border-radius:16px;border:1px solid var(--line);overflow:hidden;background:#0d0a08}
+.now .cover-frame img{position:relative;z-index:1;width:100%;height:100%;object-fit:cover}
+.now .cover-frame.is-portrait::before{content:"";position:absolute;inset:0;background-image:var(--cover-bg);background-size:cover;background-position:center;filter:blur(18px) brightness(.72) saturate(1.05);transform:scale(1.18)}
+.now .cover-frame.is-portrait img{object-fit:contain}
+.now h3{margin-top:18px;font-size:24px;color:var(--gold)}
+.now .who{color:var(--muted);font-style:italic}
+.controls{display:flex;align-items:center;justify-content:center;gap:16px;margin:20px 0 8px}
+.ctl{width:54px;height:54px;border-radius:50%;border:1px solid var(--gold2);background:transparent;color:var(--gold);
+  font-size:19px;cursor:pointer;display:grid;place-items:center}
+.ctl:hover{background:rgba(232,196,118,.14)}
+.ctl.main{width:70px;height:70px;font-size:26px;background:linear-gradient(180deg,#f0d18a,var(--gold2));color:#241a05;border:none}
+.progress{display:flex;align-items:center;gap:12px;margin-top:14px;font-size:15px;color:var(--muted);font-variant-numeric:tabular-nums}
+.progress input{flex:1;accent-color:var(--gold2);height:36px;cursor:pointer;min-width:0}
+.tracks{list-style:none;display:flex;flex-direction:column;gap:6px}
+.tracks button{width:100%;display:flex;align-items:center;gap:14px;text-align:left;background:transparent;border:1px solid transparent;
+  color:var(--ink);padding:10px 14px;border-radius:12px;cursor:pointer;font-family:inherit;font-size:17px;min-height:64px}
+.tracks button:hover{background:rgba(232,196,118,.08)}
+.tracks button.active{background:rgba(232,196,118,.13);border-color:var(--line)}
+.tracks img{width:46px;height:46px;border-radius:9px;object-fit:cover;flex:none}
+.tracks img.portrait{object-fit:contain;background:#0d0a08}
+.tracks .tname{flex:1;min-width:0}
+.tracks .tname small{display:block;color:var(--muted);font-size:14px}
+.tracks .eq{color:var(--gold);font-size:16px;min-width:20px;text-align:center}
+
+.infl{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px}
+.infl article{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:26px}
+.infl h3{color:var(--gold);font-size:21px;margin-bottom:4px}
+.infl .kind{color:var(--purple);font-size:14px;letter-spacing:.06em;text-transform:uppercase;font-family:"Cinzel",serif;font-weight:700;margin-bottom:10px}
+.infl p{color:var(--muted)}
+.note{text-align:center;color:var(--muted);font-style:italic;margin-top:30px;font-size:16px}
+
+footer{border-top:1px solid var(--line);padding:44px 0;text-align:center;background:#080a20}
+footer img{width:64px;height:64px;border-radius:50%;margin:0 auto 14px;border:1px solid var(--gold2)}
+footer .fname{font-family:"Cinzel",serif;font-weight:700;letter-spacing:.06em;font-size:20px;color:var(--gold)}
+footer p{color:var(--muted);margin:8px auto;max-width:560px}
+footer .flinks{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+footer .flinks a{border:1px solid var(--gold2);color:var(--gold);text-decoration:none;padding:11px 22px;border-radius:999px;font-family:"Cinzel",serif;font-weight:700;min-height:48px;display:inline-flex;align-items:center}
+footer .flinks a:hover{background:rgba(232,196,118,.12)}
+
+@media (max-width:860px){
+  .world-grid,.player{grid-template-columns:1fr}
+  .now{max-width:340px;margin:0 auto;width:100%}
+  nav .links a{padding:10px 5px;font-size:14.5px}
+  nav .brand span{display:none}
+  .moons{right:2vw;transform:scale(.72);transform-origin:top right}
+  section{padding:54px 0}
+  .player{padding:22px 18px}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#inicio"><img src="assets/logo.jpg" alt="Taroh Creation"><span>TAROH CREATION</span></a>
+    <div class="links">
+      <a href="#jogos" data-pt="Jogos" data-en="Games">Jogos</a>
+      <a href="#mundo" data-pt="O Mundo" data-en="The World">O Mundo</a>
+      <a href="#personagens" data-pt="Personagens" data-en="Characters">Personagens</a>
+      <a href="#cantinho-chibi">Chibi</a>
+      <a href="#trilha" data-pt="Trilha Sonora" data-en="Soundtrack">Trilha Sonora</a>
+      <a href="#influencias" data-pt="Influências" data-en="Influences">Influências</a>
+    </div>
+    <button class="lang-btn" id="langBtn" aria-label="Switch language / Trocar idioma">EN</button>
+  </div>
+</nav>
+
+<header class="hero" id="inicio">
+  <div class="stars" id="stars" aria-hidden="true"></div>
+  <div class="moons" aria-hidden="true"><div class="moon-big"></div><div class="moon-ring"></div><div class="moon-small"></div></div>
+  <div class="wrap">
+    <img class="logo" src="assets/logo.jpg" alt="Logo da Taroh Creation com as duas luas e os personagens de Fountainia">
+    <h1>TAROH CREATION</h1>
+    <p class="tagline" data-pt="Uma equipe de entusiastas criando jogos e melhorando cada vez mais." data-en="A team of enthusiasts creating games and getting better every day.">Uma equipe de entusiastas criando jogos e melhorando cada vez mais.</p>
+    <p class="sub" data-pt="Fantasia clássica, RPGs de mesa, animes e jogos retrô se encontram sob as duas luas de Fountainia — o mundo que nasceu da nossa campanha e virou jogo." data-en="Classic fantasy, tabletop RPGs, anime and retro games meet under the two moons of Fountainia — the world born from our campaign that became games.">Fantasia clássica, RPGs de mesa, animes e jogos retrô se encontram sob as duas luas de Fountainia — o mundo que nasceu da nossa campanha e virou jogo.</p>
+    <div class="btn-row">
+      <a class="btn btn-gold" href="#jogos" data-pt="Ver os jogos" data-en="See the games">Ver os jogos</a>
+      <a class="btn btn-ghost" href="https://www.instagram.com/tarohcreation/" target="_blank" rel="noopener">Instagram · @tarohcreation</a>
+    </div>
+    <figure class="hero-art">
+      <a class="hero-sticker" href="#cantinho-chibi"><img src="assets/chibi/rindo-fundo-branco.webp" alt="Adesivo chibi do trio rindo: Dante, Lúthien e Belzebu" data-alt-pt="Adesivo chibi do trio rindo: Dante, Lúthien e Belzebu" data-alt-en="Chibi sticker of the trio laughing: Dante, Lúthien and Belzebu"></a>
+      <img src="assets/hero-trio.jpg" alt="Dante, Lúthien e Belzebu ao redor de uma fogueira no Lago das Estrelas Cadentes, sob um céu de estrelas cadentes">
+      <figcaption data-pt="Dante, Lúthien e Belzebu — o trio de Fountainia, sob as duas luas." data-en="Dante, Lúthien and Belzebu — the trio of Fountainia, under the two moons.">Dante, Lúthien e Belzebu — o trio de Fountainia, sob as duas luas.</figcaption>
+    </figure>
+  </div>
+</header>
+
+<section id="jogos">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="moon-rule" aria-hidden="true">☾ ✦ ☽</div>
+      <h2 data-pt="Nossos Jogos" data-en="Our Games">Nossos Jogos</h2>
+      <p data-pt="Cinco portas para Fountainia — comece pelo gratuito e explore no seu ritmo. Todos disponíveis no itch.io." data-en="Five doors into Fountainia — start with the free one and explore at your own pace. All available on itch.io.">Cinco portas para Fountainia — comece pelo gratuito e explore no seu ritmo. Todos disponíveis no itch.io.</p>
+    </div>
+    <div class="games">
+
+      <article class="game">
+        <div class="cover"><img src="assets/jogo-match.jpg" alt="Capa de Fontainia Match"></div>
+        <div class="body">
+          <div class="genre" data-pt="Match-3 · Android" data-en="Match-3 · Android">Match-3 · Android</div><div><span class="price free" data-pt="GRÁTIS" data-en="FREE">GRÁTIS</span></div>
+          <h3>Fontainia Match</h3>
+          <p data-pt="Plante, cuide e combine peças nos jardins de Fountainia ao lado do trio. A porta de entrada perfeita — gratuita — para conhecer o nosso mundo." data-en="Plant, tend and match tiles in the gardens of Fountainia alongside the trio. The perfect — and free — doorway into our world.">Plante, cuide e combine peças nos jardins de Fountainia ao lado do trio. A porta de entrada perfeita — gratuita — para conhecer o nosso mundo.</p>
+          <a class="btn btn-gold" href="https://tarohcreation.itch.io/fontainia-match" target="_blank" rel="noopener" data-pt="Jogar no itch.io" data-en="Play on itch.io">Jogar no itch.io</a>
+        </div>
+      </article>
+
+      <article class="game">
+        <div class="cover"><img src="assets/jogo-tales-iso.jpg" alt="Capa de Tales of Fountainia"></div>
+        <div class="body">
+          <div class="genre" data-pt="RPG Isométrico · Navegador" data-en="Isometric RPG · Browser">RPG Isométrico · Navegador</div><div><span class="price">US$ 2.99</span></div>
+          <h3>Tales of Fountainia</h3>
+          <p data-pt="A aventura principal do trio em visão isométrica: explore ruínas antigas, enfrente criaturas corrompidas pelo miasma e avance pela história nascida da nossa campanha." data-en="The trio's main adventure in isometric view: explore ancient ruins, face creatures corrupted by the miasma and follow the story born from our campaign.">A aventura principal do trio em visão isométrica: explore ruínas antigas, enfrente criaturas corrompidas pelo miasma e avance pela história nascida da nossa campanha.</p>
+          <a class="btn btn-gold" href="https://tarohcreation.itch.io/tales-of-fountainia" target="_blank" rel="noopener" data-pt="Jogar no itch.io" data-en="Play on itch.io">Jogar no itch.io</a>
+        </div>
+      </article>
+
+      <article class="game">
+        <div class="cover"><img src="assets/jogo-tales-2d.jpg" alt="Capa de Tales of Fountainia 2D"></div>
+        <div class="body">
+          <div class="genre" data-pt="Ação 2D com RPG · Navegador" data-en="2D Action RPG · Browser">Ação 2D com RPG · Navegador</div><div><span class="price">US$ 2.99</span></div>
+          <h3>Tales of Fountainia 2D</h3>
+          <p data-pt="A mesma jornada em espírito retrô: ação 2D com elementos de RPG, exploração e batalhas no ritmo dos clássicos que a gente ama." data-en="The same journey in retro spirit: 2D action with RPG elements, exploration and battles at the pace of the classics we love.">A mesma jornada em espírito retrô: ação 2D com elementos de RPG, exploração e batalhas no ritmo dos clássicos que a gente ama.</p>
+          <a class="btn btn-gold" href="https://tarohcreation.itch.io/tales-of-fountainia-2d" target="_blank" rel="noopener" data-pt="Jogar no itch.io" data-en="Play on itch.io">Jogar no itch.io</a>
+        </div>
+      </article>
+
+      <article class="game">
+        <div class="cover"><img src="assets/jogo-kart.jpg" alt="Capa de Fountainia Kart: Circuit of the Two Moons"></div>
+        <div class="body">
+          <div class="genre" data-pt="Corrida · Navegador" data-en="Racing · Browser">Corrida · Navegador</div><div><span class="price">US$ 2.99</span></div>
+          <h3>Fountainia Kart: Circuit of the Two Moons</h3>
+          <p data-pt="Uma elfa, um paladino e um urso… de kart! Doze corredores e oito pistas pelas terras de Fountainia, em copas, corrida avulsa e treino." data-en="An elf, a paladin and a bear… in karts! Twelve racers and eight tracks across the lands of Fountainia, in cups, single races and time trials.">Uma elfa, um paladino e um urso… de kart! Doze corredores e oito pistas pelas terras de Fountainia, em copas, corrida avulsa e treino.</p>
+          <a class="btn btn-gold" href="https://tarohcreation.itch.io/fountainia-kart-circuit-of-the-two-moons" target="_blank" rel="noopener" data-pt="Jogar no itch.io" data-en="Play on itch.io">Jogar no itch.io</a>
+        </div>
+      </article>
+
+      <article class="game">
+        <div class="cover"><img src="assets/jogo-adventure.jpg" alt="Capa de Adventure Fountainia"></div>
+        <div class="body">
+          <div class="genre" data-pt="Aventura e RPG · Android" data-en="Adventure RPG · Android">Aventura e RPG · Android</div><div><span class="price">US$ 2.99</span></div>
+          <h3>Adventure Fountainia</h3>
+          <p data-pt="Reconstrua a cidade, cultive suas terras e defenda Fountainia em batalhas por turnos. Uma aventura completa para levar no bolso." data-en="Rebuild the town, grow your lands and defend Fountainia in turn-based battles. A complete adventure to carry in your pocket.">Reconstrua a cidade, cultive suas terras e defenda Fountainia em batalhas por turnos. Uma aventura completa para levar no bolso.</p>
+          <a class="btn btn-gold" href="https://tarohcreation.itch.io/adventure-fountainia" target="_blank" rel="noopener" data-pt="Jogar no itch.io" data-en="Play on itch.io">Jogar no itch.io</a>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section class="world" id="mundo">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="moon-rule" aria-hidden="true">☾ ✦ ☽</div>
+      <h2 data-pt="O Mundo de Fountainia" data-en="The World of Fountainia">O Mundo de Fountainia</h2>
+    </div>
+    <div class="world-grid">
+      <div>
+        <p data-pt-html="Fountainia nasceu à mesa: é o cenário da nossa <strong>campanha homônima de Ironsworn</strong>, o RPG de votos, oráculos e consequências. Cada juramento feito, cada preço pago e cada reviravolta dos dados virou parte da história que hoje contamos nos jogos." data-en-html="Fountainia was born at the table: it is the setting of our <strong>campaign of the same name in Ironsworn</strong>, the RPG of vows, oracles and consequences. Every oath sworn, every price paid and every twist of the dice became part of the story we now tell in our games.">Fountainia nasceu à mesa: é o cenário da nossa <strong>campanha homônima de Ironsworn</strong>, o RPG de votos, oráculos e consequências. Cada juramento feito, cada preço pago e cada reviravolta dos dados virou parte da história que hoje contamos nos jogos.</p>
+        <p data-pt="É um mundo de fantasia sob duas luas — uma delas com um anel — de florestas antigas, ruínas élficas e o Lago das Estrelas Cadentes, onde o céu parece chover luz. Mas uma corrupção silenciosa, o miasma, avança pelas terras e pelas criaturas, e o equilíbrio antigo está ruindo." data-en="It is a fantasy world under two moons — one of them ringed — of ancient forests, elven ruins and the Lake of Falling Stars, where the sky seems to rain light. But a silent corruption, the miasma, creeps across the lands and their creatures, and the old balance is crumbling.">É um mundo de fantasia sob duas luas — uma delas com um anel — de florestas antigas, ruínas élficas e o Lago das Estrelas Cadentes, onde o céu parece chover luz. Mas uma corrupção silenciosa, o miasma, avança pelas terras e pelas criaturas, e o equilíbrio antigo está ruindo.</p>
+        <p class="oath" data-pt="“Um rei de luz, deposto pelo que com trevas seduz… As trevas nunca poderão a luz vencer.”" data-en="“A king of light, deposed by what seduces with darkness… Darkness shall never overcome the light.”">“Um rei de luz, deposto pelo que com trevas seduz… As trevas nunca poderão a luz vencer.”</p>
+        <p data-pt="No centro da jornada está um trio improvável — um paladino silencioso, uma herdeira élfica e um urso enorme — atravessando o reino em busca de respostas, enquanto segredos antigos despertam sob as duas luas. O resto… você descobre jogando." data-en="At the heart of the journey stands an unlikely trio — a silent paladin, an elven heir and an enormous bear — crossing the realm in search of answers, while ancient secrets awaken under the two moons. The rest… you will discover by playing.">No centro da jornada está um trio improvável — um paladino silencioso, uma herdeira élfica e um urso enorme — atravessando o reino em busca de respostas, enquanto segredos antigos despertam sob as duas luas. O resto… você descobre jogando.</p>
+      </div>
+      <img src="assets/mundo.jpg" alt="O trio de Fountainia descansando junto a uma cachoeira na floresta">
+    </div>
+  </div>
+</section>
+
+<section id="personagens">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="moon-rule" aria-hidden="true">☾ ✦ ☽</div>
+      <h2 data-pt="Personagens" data-en="Characters">Personagens</h2>
+      <p data-pt="Os rostos da jornada — e alguns dos encontros mais marcantes pelo caminho." data-en="The faces of the journey — and some of the most memorable encounters along the way.">Os rostos da jornada — e alguns dos encontros mais marcantes pelo caminho.</p>
+    </div>
+
+    <div class="trio">
+      <article class="char">
+        <img src="assets/pers-dante.jpg" alt="Dante, o Paladino Silencioso, de armadura escura sob as duas luas">
+        <div class="body">
+          <h3>Dante</h3>
+          <div class="title" data-pt="O Paladino Silencioso" data-en="The Silent Paladin">O Paladino Silencioso</div>
+          <p data-pt="Armadura escura marcada por uma cruz, capa roxa, um único chifre e a espada Ultor sempre à mão. Dante fala pouco — e carrega muito. É a lâmina e o escudo do trio, mesmo quando o passado pesa mais que a armadura." data-en="Dark armor marked by a cross, a purple cape, a single horn and the sword Ultor always at hand. Dante speaks little — and carries much. He is the trio's blade and shield, even when the past weighs more than the armor.">Armadura escura marcada por uma cruz, capa roxa, um único chifre e a espada Ultor sempre à mão. Dante fala pouco — e carrega muito. É a lâmina e o escudo do trio, mesmo quando o passado pesa mais que a armadura.</p>
+        </div>
+      </article>
+
+      <article class="char">
+        <img src="assets/pers-luthien.jpg" alt="Lúthien, herdeira élfica de vestido branco e dourado, junto à fogueira">
+        <div class="body">
+          <h3>Lúthien</h3>
+          <div class="title" data-pt="A Herdeira Élfica" data-en="The Elven Heir">A Herdeira Élfica</div>
+          <p data-pt="Vestido branco e dourado, uma única adaga e o coração do trio. Lúthien é luz e teimosia em igual medida: cura feridas, enfrenta o perigo de frente e se recusa a deixar qualquer um para trás." data-en="A white and golden dress, a single dagger and the heart of the trio. Lúthien is light and stubbornness in equal measure: she heals wounds, faces danger head-on and refuses to leave anyone behind.">Vestido branco e dourado, uma única adaga e o coração do trio. Lúthien é luz e teimosia em igual medida: cura feridas, enfrenta o perigo de frente e se recusa a deixar qualquer um para trás.</p>
+        </div>
+      </article>
+
+      <article class="char">
+        <img src="assets/pers-belzebu.jpg" alt="Belzebu, o urso enorme de cicatriz e medalhão, descansando com Lúthien no Lago das Estrelas Cadentes">
+        <div class="body">
+          <h3>Belzebu</h3>
+          <div class="title" data-pt="O Urso" data-en="The Bear">O Urso</div>
+          <p data-pt="Um urso marrom enorme, de cicatriz no rosto e corrente com medalhão no pescoço. Belzebu não fala — ruge, gesticula e se faz entender perfeitamente. Leal até o fim, é a força bruta e a ternura inesperada do trio." data-en="An enormous brown bear, scarred of face, wearing a chain with a medallion. Belzebu does not speak — he roars, gestures and makes himself perfectly understood. Loyal to the end, he is the trio's brute strength and unexpected tenderness.">Um urso marrom enorme, de cicatriz no rosto e corrente com medalhão no pescoço. Belzebu não fala — ruge, gesticula e se faz entender perfeitamente. Leal até o fim, é a força bruta e a ternura inesperada do trio.</p>
+        </div>
+      </article>
+    </div>
+
+    <div class="gallery">
+      <article class="gcard">
+        <img src="assets/pers-velho.jpg" alt="O Velho Louco, mercador misterioso, em sua banca na cidade">
+        <div class="body">
+          <h3 data-pt="O Velho Louco" data-en="The Mad Old Man">O Velho Louco</h3>
+          <p data-pt="Mercador misterioso de banca cheia de maravilhas e conselhos enigmáticos. Quem é ele, afinal? Boa pergunta." data-en="A mysterious merchant whose stall overflows with wonders and cryptic advice. Who is he, really? Good question.">Mercador misterioso de banca cheia de maravilhas e conselhos enigmáticos. Quem é ele, afinal? Boa pergunta.</p>
+        </div>
+      </article>
+      <article class="gcard">
+        <div class="art"><img src="assets/pers-yazin-arte.jpg" alt="Yazin, de cartola com pluma, pintura teatral e gola de renda, junto à fonte na montanha" data-alt-pt="Yazin, de cartola com pluma, pintura teatral e gola de renda, junto à fonte na montanha" data-alt-en="Yazin, wearing a plumed top hat, theatrical face paint and a lace ruff, beside the mountain spring"></div>
+        <div class="body">
+          <h3>Yazin</h3>
+          <p data-pt="Elegância, cartola e um olhar que parece saber de tudo antes de todo mundo. Um dos encontros mais inesquecíveis da jornada." data-en="Elegance, a top hat and a gaze that seems to know everything before everyone else. One of the journey's most unforgettable encounters.">Elegância, cartola e um olhar que parece saber de tudo antes de todo mundo. Um dos encontros mais inesquecíveis da jornada.</p>
+        </div>
+      </article>
+      <article class="gcard">
+        <div class="art naiades"><img src="assets/naiades-arte-2026-12-26.jpg" alt="As quatro Náiades no lago sagrado sob a cachoeira, véus molhados cintilando na penumbra" data-alt-pt="As quatro Náiades no lago sagrado sob a cachoeira, véus molhados cintilando na penumbra" data-alt-en="The four Naiads in the sacred lake beneath the waterfall, wet veils shimmering in the dusk"></div>
+        <div class="body">
+          <h3 data-pt="As Náiades" data-en="The Naiads">As Náiades</h3>
+          <p data-pt="Espíritos das águas de Fountainia, guardiãs de cachoeiras e lagos sagrados — belas, antigas e nada pacientes com invasores." data-en="Water spirits of Fountainia, guardians of sacred waterfalls and lakes — beautiful, ancient and not at all patient with intruders.">Espíritos das águas de Fountainia, guardiãs de cachoeiras e lagos sagrados — belas, antigas e nada pacientes com invasores.</p>
+        </div>
+      </article>
+      <article class="gcard">
+        <img src="assets/pers-duendes.jpg" alt="Um duende minúsculo de folhas e cabelo verde luminoso na floresta">
+        <div class="body">
+          <h3 data-pt="Os Duendes" data-en="The Goblins">Os Duendes</h3>
+          <p data-pt="Minúsculos — do tamanho de uma mão — travessos e donos de uma música que ninguém esquece. Não subestime o tamanho deles." data-en="Tiny — no bigger than a hand — mischievous, and owners of a music no one forgets. Do not underestimate their size.">Minúsculos — do tamanho de uma mão — travessos e donos de uma música que ninguém esquece. Não subestime o tamanho deles.</p>
+        </div>
+      </article>
+    </div>
+
+    <div class="demon">
+      <div class="feather" aria-hidden="true">
+        <svg viewBox="0 0 220 340" focusable="false">
+          <defs>
+            <linearGradient id="featherGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#2a2352"/>
+              <stop offset=".55" stop-color="#100e26"/>
+              <stop offset="1" stop-color="#04040f"/>
+            </linearGradient>
+          </defs>
+          <path d="M78 322 C38 238 44 128 104 52 C128 22 158 8 188 6 C186 70 168 150 132 218 C112 256 94 292 84 318 Z" fill="url(#featherGrad)" stroke="rgba(232,196,118,.45)" stroke-width="2"/>
+          <g fill="none" stroke="rgba(165,138,224,.42)" stroke-width="2" stroke-linecap="round">
+            <path d="M96 262 C78 250 62 232 54 210"/>
+            <path d="M108 214 C88 202 70 184 62 160"/>
+            <path d="M124 164 C104 152 88 134 82 112"/>
+            <path d="M142 116 C124 104 110 88 106 68"/>
+            <path d="M112 238 C132 228 148 212 158 192"/>
+            <path d="M128 188 C148 178 162 162 170 142"/>
+            <path d="M146 138 C164 128 176 112 182 94"/>
+          </g>
+          <path d="M80 332 C96 240 132 120 186 10" fill="none" stroke="#c9a24b" stroke-width="3" stroke-linecap="round" opacity=".85"/>
+        </svg>
+      </div>
+      <div>
+        <div class="whisper" data-pt="O que se sussurra" data-en="What is whispered">O que se sussurra</div>
+        <h3 data-pt="O Rei Demônio" data-en="The Demon King">O Rei Demônio</h3>
+        <p data-pt="Pouco se sabe sobre ele, e quem sabe, sussurra. Uma única pena negra, cravada no coração das águas sagradas, espalha a corrupção que adoece a floresta e o Lago das Estrelas Cadentes. O resto… as Crônicas ainda guardam." data-en="Little is known about him, and those who know, whisper. A single black feather, driven into the heart of the sacred waters, spreads the corruption that sickens the forest and the Lake of Falling Stars. The rest… the Chronicles still keep.">Pouco se sabe sobre ele, e quem sabe, sussurra. Uma única pena negra, cravada no coração das águas sagradas, espalha a corrupção que adoece a floresta e o Lago das Estrelas Cadentes. O resto… as Crônicas ainda guardam.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="chibi" id="cantinho-chibi">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="moon-rule" aria-hidden="true">☾ ✦ ☽</div>
+      <h2 data-pt="Cantinho Chibi" data-en="The Chibi Corner">Cantinho Chibi</h2>
+      <p data-pt="Em Fountainia também existe um cantinho onde todo mundo fica pequenininho — até o Dante, que no universo chibi é levemente diferente, de propósito: é pra dar uma fofura a mais." data-en="Fountainia also has a little corner where everyone turns tiny — even Dante, who in the chibi universe is slightly different, on purpose: it is all for a little extra cuteness.">Em Fountainia também existe um cantinho onde todo mundo fica pequenininho — até o Dante, que no universo chibi é levemente diferente, de propósito: é pra dar uma fofura a mais.</p>
+    </div>
+
+    <div class="chibi-board">
+      <a class="sticker" href="assets/chibi/download/adesivo-chibi-dante-fundo-branco.png" download>
+        <img src="assets/chibi/dante-fundo-branco.webp" loading="lazy" alt="Adesivo chibi do Dante de armadura escura, capa roxa e um chifre, erguendo a espada" data-alt-pt="Adesivo chibi do Dante de armadura escura, capa roxa e um chifre, erguendo a espada" data-alt-en="Chibi sticker of Dante in dark armor and purple cape, one horn, raising his sword">
+        <span>Dante</span>
+      </a>
+      <a class="sticker" href="assets/chibi/download/adesivo-chibi-luthien-fundo-branco.png" download>
+        <img src="assets/chibi/luthien-fundo-branco.webp" loading="lazy" alt="Adesivo chibi da Lúthien de vestido branco e dourado conjurando luz" data-alt-pt="Adesivo chibi da Lúthien de vestido branco e dourado conjurando luz" data-alt-en="Chibi sticker of Lúthien in her white and golden dress, conjuring light">
+        <span>Lúthien</span>
+      </a>
+      <a class="sticker" href="assets/chibi/download/adesivo-chibi-belzebu-fundo-branco.png" download>
+        <img src="assets/chibi/belzebu-fundo-branco.webp" loading="lazy" alt="Adesivo chibi do Belzebu, urso marrom de cicatriz e corrente, com um pote de mel" data-alt-pt="Adesivo chibi do Belzebu, urso marrom de cicatriz e corrente, com um pote de mel" data-alt-en="Chibi sticker of Belzebu, the scarred brown bear with his chain and a pot of honey">
+        <span>Belzebu</span>
+      </a>
+      <a class="sticker" href="assets/chibi/download/adesivo-chibi-velho-louco-fundo-branco.png" download>
+        <img src="assets/chibi/velho-louco-fundo-branco.webp" loading="lazy" alt="Adesivo chibi do Velho Louco de chapéu bordô e barba branca, com cajado e estrela brilhante" data-alt-pt="Adesivo chibi do Velho Louco de chapéu bordô e barba branca, com cajado e estrela brilhante" data-alt-en="Chibi sticker of the Mad Old Man in his burgundy hat and white beard, with staff and shining star">
+        <span data-pt="Velho Louco" data-en="Mad Old Man">Velho Louco</span>
+      </a>
+      <a class="sticker" href="assets/chibi/download/adesivo-chibi-yazin-fundo-branco.png" download>
+        <img src="assets/chibi/yazin-fundo-branco.webp" loading="lazy" alt="Adesivo chibi da Yazin de cartola com pluma e gola de renda" data-alt-pt="Adesivo chibi da Yazin de cartola com pluma e gola de renda" data-alt-en="Chibi sticker of Yazin in her plumed top hat and lace ruff">
+        <span>Yazin</span>
+      </a>
+      <a class="sticker" href="assets/chibi/download/adesivo-chibi-duende-fundo-branco.png" download>
+        <img src="assets/chibi/duende-fundo-branco.webp" loading="lazy" alt="Adesivo chibi de um duende de folhas e cabelo verde, sorrindo travesso com um pergaminho" data-alt-pt="Adesivo chibi de um duende de folhas e cabelo verde, sorrindo travesso com um pergaminho" data-alt-en="Chibi sticker of a leafy green-haired goblin grinning mischievously with a scroll">
+        <span data-pt="Duende" data-en="Goblin">Duende</span>
+      </a>
+      <a class="sticker" href="assets/chibi/download/adesivo-chibi-golem-fundo-branco.png" download>
+        <img src="assets/chibi/golem-fundo-branco.webp" loading="lazy" alt="Adesivo chibi de um golem de pedra com musgo e um cristal azul no peito" data-alt-pt="Adesivo chibi de um golem de pedra com musgo e um cristal azul no peito" data-alt-en="Chibi sticker of a mossy stone golem with a blue crystal in its chest">
+        <span>Golem</span>
+      </a>
+      <a class="sticker" href="assets/chibi/download/adesivo-chibi-cozinhando-fundo-branco.png" download>
+        <img src="assets/chibi/cozinhando-fundo-branco.webp" loading="lazy" alt="Adesivo chibi do trio cozinhando uma sopa na fogueira do acampamento" data-alt-pt="Adesivo chibi do trio cozinhando uma sopa na fogueira do acampamento" data-alt-en="Chibi sticker of the trio cooking soup over the campfire">
+        <span data-pt="Sopa do acampamento" data-en="Campfire soup">Sopa do acampamento</span>
+      </a>
+      <a class="sticker" href="assets/chibi/download/adesivo-chibi-ouvindo-musica-fundo-branco.png" download>
+        <img src="assets/chibi/ouvindo-musica-fundo-branco.webp" loading="lazy" alt="Adesivo chibi do trio ouvindo música: Dante de fones, Lúthien dançando e Belzebu balançando" data-alt-pt="Adesivo chibi do trio ouvindo música: Dante de fones, Lúthien dançando e Belzebu balançando" data-alt-en="Chibi sticker of the trio listening to music: Dante in headphones, Lúthien dancing and Belzebu swaying">
+        <span data-pt="Ouvindo música" data-en="Listening to music">Ouvindo música</span>
+      </a>
+      <a class="sticker" href="assets/chibi/download/adesivo-chibi-olhando-estrelas-fundo-branco.png" download>
+        <img src="assets/chibi/olhando-estrelas-fundo-branco.webp" loading="lazy" alt="Adesivo chibi do trio deitado na grama olhando as estrelas e as duas luas" data-alt-pt="Adesivo chibi do trio deitado na grama olhando as estrelas e as duas luas" data-alt-en="Chibi sticker of the trio lying on the grass, watching the stars and the two moons">
+        <span data-pt="Olhando as estrelas" data-en="Stargazing">Olhando as estrelas</span>
+      </a>
+      <a class="sticker" href="assets/chibi/download/adesivo-chibi-rindo-fundo-branco.png" download>
+        <img src="assets/chibi/rindo-fundo-branco.webp" loading="lazy" alt="Adesivo chibi do trio rindo juntinho, com estrelinhas ao redor" data-alt-pt="Adesivo chibi do trio rindo juntinho, com estrelinhas ao redor" data-alt-en="Chibi sticker of the trio laughing together, with little stars around them">
+        <span data-pt="Rindo" data-en="Laughing">Rindo</span>
+      </a>
+      <a class="sticker" href="assets/chibi/download/adesivo-chibi-comemorando-fundo-branco.png" download>
+        <img src="assets/chibi/comemorando-fundo-branco.webp" loading="lazy" alt="Adesivo chibi do trio comemorando de braços erguidos sob confetes" data-alt-pt="Adesivo chibi do trio comemorando de braços erguidos sob confetes" data-alt-en="Chibi sticker of the trio celebrating with raised arms under confetti">
+        <span data-pt="Comemorando" data-en="Celebrating">Comemorando</span>
+      </a>
+      <a class="sticker" href="assets/chibi/download/adesivo-chibi-boa-noite-fundo-branco.png" download>
+        <img src="assets/chibi/boa-noite-fundo-branco.webp" loading="lazy" alt="Adesivo chibi do trio dando boa noite sob a lua e as estrelas" data-alt-pt="Adesivo chibi do trio dando boa noite sob a lua e as estrelas" data-alt-en="Chibi sticker of the trio saying good night under the moon and stars">
+        <span data-pt="Boa noite" data-en="Good night">Boa noite</span>
+      </a>
+    </div>
+    <p class="chibi-hint" data-pt="✦ Toque num adesivo para baixar o PNG dele ✦" data-en="✦ Tap a sticker to download its PNG ✦">✦ Toque num adesivo para baixar o PNG dele ✦</p>
+  </div>
+</section>
+
+<section class="sound" id="trilha">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="moon-rule" aria-hidden="true">☾ ✦ ☽</div>
+      <h2 data-pt="Trilha Sonora" data-en="Soundtrack">Trilha Sonora</h2>
+      <p data-pt="“Veiled Tomorrow”, o tema principal de Fountainia, e os temas de cada personagem. Aperte o play e ouça o mundo antes de jogar." data-en="“Veiled Tomorrow”, Fountainia's main theme, and each character's own theme. Press play and hear the world before you play it.">“Veiled Tomorrow”, o tema principal de Fountainia, e os temas de cada personagem. Aperte o play e ouça o mundo antes de jogar.</p>
+    </div>
+
+    <div class="player">
+      <div class="now">
+        <div class="cover-frame is-portrait" id="nowCoverFrame" style="--cover-bg:url('assets/capa-veiled-tales-fontainia-2026-12-26.jpg')">
+          <img id="nowCover" src="assets/capa-veiled-tales-fontainia-2026-12-26.jpg" alt="Capa de Veiled Tomorrow: arte Tales of Fontainia com Lúthien, Dante e Belzebu">
+        </div>
+        <h3 id="nowTitle">Veiled Tomorrow</h3>
+        <div class="who" id="nowWho"></div>
+        <div class="controls">
+          <button class="ctl" id="prevBtn" aria-label="Faixa anterior / Previous track">⏮</button>
+          <button class="ctl main" id="playBtn" aria-label="Tocar ou pausar / Play or pause">▶</button>
+          <button class="ctl" id="nextBtn" aria-label="Próxima faixa / Next track">⏭</button>
+        </div>
+        <div class="progress">
+          <span id="curTime">0:00</span>
+          <input type="range" id="seek" min="0" max="1000" value="0" aria-label="Progresso da música / Song progress">
+          <span id="durTime">0:00</span>
+        </div>
+      </div>
+      <ol class="tracks" id="trackList"></ol>
+    </div>
+    <audio id="audio" preload="metadata"></audio>
+  </div>
+</section>
+
+<section id="influencias">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="moon-rule" aria-hidden="true">☾ ✦ ☽</div>
+      <h2 data-pt="Nossas Influências" data-en="Our Influences">Nossas Influências</h2>
+      <p data-pt="Fountainia não nasceu do nada: nasceu de tudo o que a gente ama." data-en="Fountainia was not born from nothing: it was born from everything we love.">Fountainia não nasceu do nada: nasceu de tudo o que a gente ama.</p>
+    </div>
+    <div class="infl">
+      <article>
+        <h3>Ironsworn</h3>
+        <div class="kind" data-pt="RPG de mesa" data-en="Tabletop RPG">RPG de mesa</div>
+        <p data-pt="A origem de tudo. Os votos sagrados, os oráculos que respondem ao destino e as consequências que nunca são de graça moldaram a alma de Fountainia: aqui, toda promessa tem preço." data-en="The origin of it all. Sacred vows, oracles that answer to fate and consequences that are never free shaped Fountainia's soul: here, every promise has a price.">A origem de tudo. Os votos sagrados, os oráculos que respondem ao destino e as consequências que nunca são de graça moldaram a alma de Fountainia: aqui, toda promessa tem preço.</p>
+      </article>
+      <article>
+        <h3>Record of Lodoss War</h3>
+        <div class="kind" data-pt="Anime e mangá de fantasia" data-en="Fantasy anime and manga">Anime e mangá de fantasia</div>
+        <p data-pt="A fantasia clássica de grupo: o cavaleiro, a elfa, o anão, a maga — cada um com seu papel, sua história e seu lugar na fogueira. É esse espírito de companhia que guia o nosso trio." data-en="Classic party fantasy: the knight, the elf, the dwarf, the mage — each with a role, a story and a place by the campfire. That spirit of fellowship guides our trio.">A fantasia clássica de grupo: o cavaleiro, a elfa, o anão, a maga — cada um com seu papel, sua história e seu lugar na fogueira. É esse espírito de companhia que guia o nosso trio.</p>
+      </article>
+      <article>
+        <h3>Yu-Gi-Oh!</h3>
+        <div class="kind" data-pt="Card game" data-en="Card game">Card game</div>
+        <p data-pt="Um card game repleto de elementos de RPG: monstros com lore própria, identidade, raridade e presença de lenda. Aprendemos com ele que cada criatura merece uma história — não só estatísticas." data-en="A card game brimming with RPG elements: monsters with their own lore, identity, rarity and legendary presence. It taught us that every creature deserves a story — not just stats.">Um card game repleto de elementos de RPG: monstros com lore própria, identidade, raridade e presença de lenda. Aprendemos com ele que cada criatura merece uma história — não só estatísticas.</p>
+      </article>
+      <article>
+        <h3>Final Fantasy</h3>
+        <div class="kind" data-pt="JRPG" data-en="JRPG">JRPG</div>
+        <p data-pt="Exploração, cidades vivas, batalhas memoráveis e trilhas que ficam na cabeça por décadas. A régua de qualidade que perseguimos em cada mapa, cada luta e cada música." data-en="Exploration, living towns, memorable battles and soundtracks that stay in your head for decades. The bar of quality we chase in every map, every battle and every song.">Exploração, cidades vivas, batalhas memoráveis e trilhas que ficam na cabeça por décadas. A régua de qualidade que perseguimos em cada mapa, cada luta e cada música.</p>
+      </article>
+      <article>
+        <h3 data-pt="Jogos Retrô e Clássicos" data-en="Retro and Classic Games">Jogos Retrô e Clássicos</h3>
+        <div class="kind" data-pt="Videogames" data-en="Video games">Videogames</div>
+        <p data-pt="Pixel art com alma, dificuldade honesta e aquele espírito de aventura de quando cada cartucho era um mundo inteiro. Nossos jogos carregam esse DNA — inclusive no kart." data-en="Pixel art with soul, honest difficulty and that spirit of adventure from when every cartridge was a whole world. Our games carry that DNA — karts included.">Pixel art com alma, dificuldade honesta e aquele espírito de aventura de quando cada cartucho era um mundo inteiro. Nossos jogos carregam esse DNA — inclusive no kart.</p>
+      </article>
+      <article>
+        <h3 data-pt="E a Nossa Mesa" data-en="And Our Own Table">E a Nossa Mesa</h3>
+        <div class="kind" data-pt="A campanha" data-en="The campaign">A campanha</div>
+        <p data-pt="Acima de tudo, Fountainia é a nossa campanha: personagens que amamos, dados que surpreenderam e uma história que continua sendo escrita. Os jogos são o convite para você entrar nela." data-en="Above all, Fountainia is our campaign: characters we love, dice that surprised us and a story still being written. The games are your invitation to step into it.">Acima de tudo, Fountainia é a nossa campanha: personagens que amamos, dados que surpreenderam e uma história que continua sendo escrita. Os jogos são o convite para você entrar nela.</p>
+      </article>
+    </div>
+    <p class="note" data-pt="Obras citadas apenas como influências e homenagem — sem afiliação com seus criadores." data-en="Works cited only as influences and homage — no affiliation with their creators.">Obras citadas apenas como influências e homenagem — sem afiliação com seus criadores.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <a class="footer-sticker" href="#cantinho-chibi"><img src="assets/chibi/boa-noite-fundo-branco.webp" loading="lazy" alt="Adesivo chibi do trio dando boa noite sob a lua e as estrelas" data-alt-pt="Adesivo chibi do trio dando boa noite sob a lua e as estrelas" data-alt-en="Chibi sticker of the trio saying good night under the moon and stars"></a>
+    <img src="assets/logo.jpg" alt="Taroh Creation">
+    <div class="fname">TAROH CREATION</div>
+    <p data-pt="Uma equipe de entusiastas criando jogos e melhorando cada vez mais — sob as duas luas de Fountainia." data-en="A team of enthusiasts creating games and getting better every day — under the two moons of Fountainia.">Uma equipe de entusiastas criando jogos e melhorando cada vez mais — sob as duas luas de Fountainia.</p>
+    <div class="flinks">
+      <a href="https://www.instagram.com/tarohcreation/" target="_blank" rel="noopener">Instagram · @tarohcreation</a>
+      <a href="https://tarohcreation.itch.io/" target="_blank" rel="noopener" data-pt="Jogos no itch.io" data-en="Games on itch.io">Jogos no itch.io</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var stars=document.getElementById("stars"),i,s;
+  for(i=0;i<110;i++){s=document.createElement("i");
+    var sz=(Math.random()*2+1).toFixed(1);
+    s.style.width=sz+"px";s.style.height=sz+"px";
+    s.style.left=(Math.random()*100)+"%";s.style.top=(Math.random()*70)+"%";
+    s.style.animationDelay=(Math.random()*3)+"s";stars.appendChild(s);}
+
+  var lang="pt";
+  var langBtn=document.getElementById("langBtn");
+  function applyLang(){
+    document.documentElement.lang = lang==="pt" ? "pt-BR" : "en";
+    document.querySelectorAll("[data-pt]").forEach(function(el){ el.textContent = el.getAttribute("data-"+lang); });
+    document.querySelectorAll("[data-pt-html]").forEach(function(el){ el.innerHTML = el.getAttribute("data-"+lang+"-html"); });
+    document.querySelectorAll("[data-alt-pt]").forEach(function(el){ el.alt = el.getAttribute("data-alt-"+lang); });
+    langBtn.textContent = lang==="pt" ? "EN" : "PT";
+    renderTracks(); updateNow();
+  }
+  langBtn.addEventListener("click",function(){ lang = lang==="pt" ? "en" : "pt"; applyLang(); });
+
+  var TRACKS=[
+    {file:"assets/audio/00-veiled-tomorrow.mp3",cover:"assets/capa-veiled-tales-fontainia-2026-12-26.jpg",portrait:true,
+     pt:"Veiled Tomorrow",en:"Veiled Tomorrow",
+     whoPt:"Tema principal de Fountainia",whoEn:"Fountainia's main theme"},
+    {file:"assets/audio/01-tema-luthien.mp3",cover:"assets/capa-tema-luthien.jpg",
+     pt:"Noon in the Market Square",en:"Noon in the Market Square",
+     whoPt:"Tema da Lúthien",whoEn:"Lúthien's theme",
+     altPt:"Capa do tema da Lúthien: a herdeira élfica de vestido branco e dourado, com sua adaga, nas ruínas",
+     altEn:"Lúthien's theme cover: the elven heir in her white and golden dress, dagger in hand, among the ruins"},
+    {file:"assets/audio/02-tema-dante.mp3",cover:"assets/capa-tema-dante.jpg",
+     pt:"The Malignant Waltz",en:"The Malignant Waltz",
+     whoPt:"Tema do Dante",whoEn:"Dante's theme",
+     altPt:"Capa do tema do Dante: o paladino de armadura escura e capa roxa erguendo a espada Ultor na catedral",
+     altEn:"Dante's theme cover: the paladin in dark armor and purple cape raising the sword Ultor in the cathedral"},
+    {file:"assets/audio/03-tema-belzebu.mp3",cover:"assets/capa-tema-belzebu.jpg",
+     pt:"Fúria Selvagem",en:"Fúria Selvagem (Wild Fury)",
+     whoPt:"Tema do Belzebu",whoEn:"Belzebu's theme",
+     altPt:"Capa do tema do Belzebu: o urso marrom enorme, de cicatriz no rosto e corrente com medalhão",
+     altEn:"Belzebu's theme cover: the enormous brown bear, scarred of face, wearing his chain and medallion"},
+    {file:"assets/audio/04-tema-velho-louco.mp3",cover:"assets/capa-tema-velho.jpg",
+     pt:"Tema do Velho Louco",en:"The Mad Old Man's Theme",
+     whoPt:"O mercador misterioso",whoEn:"The mysterious merchant",
+     altPt:"Capa do tema do Velho Louco: o mercador de chapéu bordô e barba branca em sua banca na cidade",
+     altEn:"The Mad Old Man's theme cover: the merchant in his burgundy hat and white beard at his town stall"},
+    {file:"assets/audio/05-tema-yazin.mp3",cover:"assets/capa-tema-yazin.jpg",
+     pt:"Tema do Yazin",en:"Yazin's Theme",
+     whoPt:"Elegância e mistério",whoEn:"Elegance and mystery",
+     altPt:"Capa do tema do Yazin: de cartola com pluma, pintura teatral e gola de renda, junto à fonte na montanha",
+     altEn:"Yazin's theme cover: plumed top hat, theatrical face paint and lace ruff, beside the mountain spring"},
+    {file:"assets/audio/06-tema-naiades.mp3",cover:"assets/naiades-arte-2026-12-26.jpg",portrait:true,
+     pt:"Tema das Náiades",en:"The Naiads' Theme",
+     whoPt:"Espíritos das águas",whoEn:"Spirits of the waters",
+     altPt:"Capa do tema das Náiades: as quatro espíritos das águas no lago sagrado sob a cachoeira",
+     altEn:"The Naiads' theme cover: the four water spirits in the sacred lake beneath the waterfall"},
+    {file:"assets/audio/07-tema-duendes.mp3",cover:"assets/capa-tema-duendes.jpg",
+     pt:"Notes from a Thimble",en:"Notes from a Thimble",
+     whoPt:"Tema dos Duendes",whoEn:"The Goblins' theme",
+     altPt:"Capa do tema dos Duendes: um duende minúsculo de folhas e cabelo verde luminoso na floresta",
+     altEn:"The Goblins' theme cover: a tiny goblin of leaves and glowing green hair in the forest"}
+  ];
+  var audio=document.getElementById("audio"),
+      list=document.getElementById("trackList"),
+      playBtn=document.getElementById("playBtn"),
+      seek=document.getElementById("seek"),
+      curTime=document.getElementById("curTime"),
+      durTime=document.getElementById("durTime"),
+      nowCover=document.getElementById("nowCover"),
+      nowCoverFrame=document.getElementById("nowCoverFrame"),
+      nowTitle=document.getElementById("nowTitle"),
+      nowWho=document.getElementById("nowWho"),
+      current=0, loaded=false;
+
+  function fmt(t){ if(!isFinite(t)||t<0)t=0; var m=Math.floor(t/60),sec=Math.floor(t%60);
+    return m+":"+(sec<10?"0":"")+sec; }
+  function title(t){ return lang==="pt"?t.pt:t.en; }
+  function who(t){ return lang==="pt"?t.whoPt:t.whoEn; }
+
+  function renderTracks(){
+    list.innerHTML="";
+    TRACKS.forEach(function(t,idx){
+      var li=document.createElement("li"),b=document.createElement("button");
+      b.type="button"; if(idx===current)b.className="active";
+      var playing = idx===current && !audio.paused;
+      b.innerHTML='<img'+(t.portrait?' class="portrait"':'')+' src="'+t.cover+'" alt=""><span class="tname">'+title(t)+
+        "<small>"+who(t)+'</small></span><span class="eq">'+(playing?"♪":"")+"</span>";
+      b.addEventListener("click",function(){
+        if(idx===current && loaded){ toggle(); }
+        else{ load(idx,true); }
+      });
+      li.appendChild(b); list.appendChild(li);
+    });
+  }
+  function updateNow(){
+    var t=TRACKS[current];
+    nowCover.src=t.cover;
+    nowCover.alt=lang==="pt"
+      ? (t.altPt||"Capa de Veiled Tomorrow: arte Tales of Fontainia com Lúthien, Dante e Belzebu")
+      : (t.altEn||"Veiled Tomorrow cover: Tales of Fontainia artwork with Lúthien, Dante and Belzebu");
+    nowCoverFrame.classList.toggle("is-portrait",!!t.portrait);
+    nowCoverFrame.style.setProperty("--cover-bg","url('"+t.cover+"')");
+    nowTitle.textContent=title(t); nowWho.textContent=who(t);
+    playBtn.textContent = audio.paused ? "▶" : "⏸";
+  }
+  function load(idx,autoplay){
+    current=(idx+TRACKS.length)%TRACKS.length;
+    audio.src=TRACKS[current].file; loaded=true;
+    seek.value=0; curTime.textContent="0:00"; durTime.textContent="0:00";
+    renderTracks(); updateNow();
+    if(autoplay){ var p=audio.play(); if(p&&p.catch)p.catch(function(){}); }
+  }
+  function toggle(){
+    if(!loaded){ load(current,true); return; }
+    if(audio.paused){ var p=audio.play(); if(p&&p.catch)p.catch(function(){}); }
+    else audio.pause();
+  }
+  playBtn.addEventListener("click",toggle);
+  document.getElementById("nextBtn").addEventListener("click",function(){ load(current+1,true); });
+  document.getElementById("prevBtn").addEventListener("click",function(){
+    if(loaded && audio.currentTime>3){ audio.currentTime=0; }
+    else load(current-1,true);
+  });
+  audio.addEventListener("play",function(){ renderTracks(); updateNow(); });
+  audio.addEventListener("pause",function(){ renderTracks(); updateNow(); });
+  audio.addEventListener("ended",function(){ load(current+1,true); });
+  audio.addEventListener("loadedmetadata",function(){ durTime.textContent=fmt(audio.duration); });
+  audio.addEventListener("timeupdate",function(){
+    curTime.textContent=fmt(audio.currentTime);
+    if(audio.duration) seek.value=Math.round(audio.currentTime/audio.duration*1000);
+  });
+  seek.addEventListener("input",function(){
+    if(!loaded) load(current,false);
+    if(audio.duration) audio.currentTime=seek.value/1000*audio.duration;
+  });
+
+  applyLang();
+})();
+</script>
+</body>
+</html>
