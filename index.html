@@ -56,12 +56,12 @@ section{padding:72px 0}
 
 nav{position:sticky;top:0;z-index:50;background:rgba(10,13,38,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 nav .wrap{display:flex;align-items:center;gap:14px;min-height:60px}
-nav .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-family:"Cinzel",serif;font-weight:700;letter-spacing:.06em;white-space:nowrap;min-height:48px}
-nav .brand img{width:40px;height:40px;flex:none;border-radius:50%;border:1px solid var(--gold2)}
-nav .links{display:flex;gap:2px;margin-left:auto;flex-wrap:wrap;justify-content:flex-end}
+nav .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-family:"Cinzel",serif;font-weight:700;letter-spacing:.06em;white-space:nowrap;min-height:48px;flex:0 0 auto}
+nav .brand img{width:44px;height:44px;aspect-ratio:1/1;object-fit:cover;max-width:none;flex:0 0 44px;border-radius:50%;border:1px solid var(--gold2)}
+nav .links{display:flex;gap:2px;margin-left:auto;flex-wrap:wrap;justify-content:flex-end;flex:1 1 auto;min-width:0}
 nav .links a{color:var(--muted);text-decoration:none;padding:12px 9px;font-size:16px;border-radius:8px}
 nav .links a:hover{color:var(--gold)}
-.lang-btn{margin-left:6px;background:transparent;border:1px solid var(--gold2);color:var(--gold);border-radius:999px;padding:8px 16px;font-family:"Cinzel",serif;font-weight:700;cursor:pointer;min-height:42px;min-width:56px;font-size:15px}
+.lang-btn{margin-left:6px;background:transparent;border:1px solid var(--gold2);color:var(--gold);border-radius:999px;padding:8px 16px;font-family:"Cinzel",serif;font-weight:700;cursor:pointer;min-height:42px;min-width:56px;font-size:15px;flex:0 0 auto}
 .lang-btn:hover{background:rgba(232,196,118,.12)}
 
 .hero{position:relative;padding:60px 0 0;text-align:center;overflow:hidden;
