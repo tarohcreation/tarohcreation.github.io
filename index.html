@@ -296,10 +296,10 @@ footer .flinks a:hover{background:rgba(232,196,118,.12)}
       </article>
 
       <article class="game">
-        <div class="cover"><img src="assets/jogo-match.jpg" alt="Capa de Fontainia Match"></div>
+        <div class="cover"><img src="assets/jogo-match.jpg" alt="Capa de Fountainia Match"></div>
         <div class="body">
           <div class="genre" data-pt="Match-3 · Android" data-en="Match-3 · Android">Match-3 · Android</div><div><span class="price free" data-pt="GRÁTIS" data-en="FREE">GRÁTIS</span></div>
-          <h3>Fontainia Match</h3>
+          <h3>Fountainia Match</h3>
           <p data-pt="Plante, cuide e combine peças nos jardins de Fountainia ao lado do trio. A porta de entrada perfeita — gratuita — para conhecer o nosso mundo." data-en="Plant, tend and match tiles in the gardens of Fountainia alongside the trio. The perfect — and free — doorway into our world.">Plante, cuide e combine peças nos jardins de Fountainia ao lado do trio. A porta de entrada perfeita — gratuita — para conhecer o nosso mundo.</p>
           <a class="btn btn-gold" href="https://tarohcreation.itch.io/fontainia-match" target="_blank" rel="noopener" data-pt="Jogar no itch.io" data-en="Play on itch.io">Jogar no itch.io</a>
         </div>
@@ -564,7 +564,7 @@ footer .flinks a:hover{background:rgba(232,196,118,.12)}
     <div class="player">
       <div class="now">
         <div class="cover-frame is-portrait" id="nowCoverFrame" style="--cover-bg:url('assets/capa-veiled-tales-fontainia-2026-12-26.jpg')">
-          <img id="nowCover" src="assets/capa-veiled-tales-fontainia-2026-12-26.jpg" alt="Capa de Veiled Tomorrow: arte Tales of Fontainia com Lúthien, Dante e Belzebu">
+          <img id="nowCover" src="assets/capa-veiled-tales-fontainia-2026-12-26.jpg" alt="Capa de Veiled Tomorrow: arte do trio de Fountainia com Lúthien, Dante e Belzebu">
         </div>
         <h3 id="nowTitle">Veiled Tomorrow</h3>
         <div class="who" id="nowWho"></div>
@@ -739,8 +739,8 @@ footer .flinks a:hover{background:rgba(232,196,118,.12)}
     var t=TRACKS[current];
     nowCover.src=t.cover;
     nowCover.alt=lang==="pt"
-      ? (t.altPt||"Capa de Veiled Tomorrow: arte Tales of Fontainia com Lúthien, Dante e Belzebu")
-      : (t.altEn||"Veiled Tomorrow cover: Tales of Fontainia artwork with Lúthien, Dante and Belzebu");
+      ? (t.altPt||"Capa de Veiled Tomorrow: arte do trio de Fountainia com Lúthien, Dante e Belzebu")
+      : (t.altEn||"Veiled Tomorrow cover: Fountainia trio artwork with Lúthien, Dante and Belzebu");
     nowCoverFrame.classList.toggle("is-portrait",!!t.portrait);
     nowCoverFrame.style.setProperty("--cover-bg","url('"+t.cover+"')");
     nowTitle.textContent=title(t); nowWho.textContent=who(t);
